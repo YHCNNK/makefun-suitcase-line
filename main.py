@@ -1,19 +1,17 @@
-"""One Line From Your Suitcase After the Trip entry."""
+"""Suitcase line, checked baggage."""
+import pathlib
 
-ENTRY = (
-    "I left as carry-on and came home as checked baggage: one broken wheel, "
-    "sand in every zip, and a sock that isn't yours."
-)
+ENTRY = "I left as carry-on and came home as checked baggage: one broken wheel, sand in every zip, and a sock that isn't yours."
 
 
-def main() -> None:
+def run():
     try:
-        with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(ENTRY)
+        folder = pathlib.Path("/output")
+        folder.mkdir(parents=True, exist_ok=True)
+        folder.joinpath("entry.txt").write_text(ENTRY, encoding="utf-8")
     except OSError:
         pass
     print(ENTRY)
 
 
-if __name__ == "__main__":
-    main()
+run()
